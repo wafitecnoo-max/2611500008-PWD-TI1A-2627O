@@ -5,3 +5,4 @@ di pertemuan 11 saya melakukan:
 4. membuat berkas koneksi.php sejajar dengan index.php.
 5. menulis parameter koneksi di koneksi.php: host localhost, user root, password kosong, database db_pwd_2611500008 (sesuai nama basis data P10).
 6. menambahkan mysqli_report(MYSQLI_REPORT_OFF) setelah parameter koneksi agar kegagalan diperiksa sendiri dengan if.
+7. membuat koneksi dengan mysqli_connect($host, $user, $password, $database) yang disimpan di $koneksi. jika gagal, if (!$koneksi) menjalankan die("Koneksi ke basis data gagal.").
