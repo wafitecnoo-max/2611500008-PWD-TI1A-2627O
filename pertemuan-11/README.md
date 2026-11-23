@@ -14,3 +14,4 @@ di pertemuan 11 saya melakukan:
 13. menguji index.php di localhost. hasil: halaman tampil normal tanpa pesan "Koneksi ke basis data gagal." dan tanpa warning PHP. karena session dimatikan, data formulir yang dikirim tidak lagi ditampilkan di bawah formulir.
 14. menentukan kueri $sql = "SELECT * FROM tbl_kontak_2611500008" setelah pemanggilan koneksi.php. nama tabel sesuai tabel di phpMyAdmin.
 15. menjalankan kueri dengan $hasil = mysqli_query($koneksi, $sql), memakai $koneksi dari koneksi.php dan $sql di atasnya.
+16. menambahkan if (!$hasil) { die("Kueri SELECT gagal dijalankan."); }. uji: nama tabel diubah sementara menjadi tbl_tabel_tidak_tersedia, hasilnya tampil "Kueri SELECT gagal dijalankan.". setelah dikembalikan ke tbl_kontak_2611500008, halaman tampil normal.
