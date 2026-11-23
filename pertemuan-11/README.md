@@ -10,3 +10,4 @@ di pertemuan 11 saya melakukan:
 9. menguji kegagalan koneksi dengan mengubah sementara $database menjadi db_tidak_tersedia. hasil: tampil "Koneksi ke basis data gagal." (didahului Warning PHP Unknown database dari mysqli_connect karena display_errors aktif). setelah $database dikembalikan ke db_pwd_2611500008, koneksi.php tidak menampilkan pesan apa pun (koneksi berhasil).
 10. mempelajari require_once("koneksi.php") untuk memuat koneksi.php dari direktori yang sama agar $koneksi bisa dipakai index.php.
 11. di awal index.php: session_start() dimatikan (dikomentari), lalu fungsi.php dan koneksi.php dimuat dengan require_once().
+12. memeriksa alur: koneksi.php dimuat sebelum kode yang memakai $koneksi, dan pemeriksaan kegagalan (die) tetap di koneksi.php, tidak ditulis ulang di index.php.
