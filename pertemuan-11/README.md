@@ -11,3 +11,4 @@ di pertemuan 11 saya melakukan:
 10. mempelajari require_once("koneksi.php") untuk memuat koneksi.php dari direktori yang sama agar $koneksi bisa dipakai index.php.
 11. di awal index.php: session_start() dimatikan (dikomentari), lalu fungsi.php dan koneksi.php dimuat dengan require_once().
 12. memeriksa alur: koneksi.php dimuat sebelum kode yang memakai $koneksi, dan pemeriksaan kegagalan (die) tetap di koneksi.php, tidak ditulis ulang di index.php.
+13. menguji index.php di localhost. hasil: halaman tampil normal tanpa pesan "Koneksi ke basis data gagal." dan tanpa warning PHP. karena session dimatikan, data formulir yang dikirim tidak lagi ditampilkan di bawah formulir.
