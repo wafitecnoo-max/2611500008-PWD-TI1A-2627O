@@ -24,47 +24,10 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 var_dump($dataKontak);
 echo "</pre>"; */
 
-// P7: Memproses data formulir dan menyimpannya ke dalam session.
+// P12: Mengambil dan memvalidasi data formulir.
+$errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-	$nama = trim((string) ($_POST["nama"] ?? ""));
-	$email = trim((string) ($_POST["email"] ?? ""));
-	$semesterForm = trim((string) ($_POST["semester"] ?? ""));
-	$tanggal = trim((string) ($_POST["tanggal"] ?? ""));
-	$jenisPesan = trim((string) ($_POST["jenis_pesan"] ?? ""));
-	$minat = $_POST["minat"] ?? [];
-	$prodi = trim((string) ($_POST["prodi"] ?? ""));
-	$pesan = trim((string) ($_POST["pesan"] ?? ""));
-
-	// Checkbox dapat mengirimkan lebih dari satu nilai.
-	if (!is_array($minat)) {
-		$minat = [];
-	}
-
-	// sebelum pertemuan 9: setiap nilai formulir disimpan ke session secara terpisah.
-	// $_SESSION["nama"] = $nama;
-	// $_SESSION["email"] = $email;
-	// $_SESSION["semester"] = $semesterForm;
-	// $_SESSION["tanggal"] = $tanggal;
-	// $_SESSION["jenis_pesan"] = $jenisPesan;
-	// $_SESSION["minat"] = $minat;
-	// $_SESSION["prodi"] = $prodi;
-	// $_SESSION["pesan"] = $pesan;
-
-	// pertemuan 9: satu session berisi array asosiatif untuk menampung data dari form.
-	$_SESSION["form_data"] = [
-		"nama" => $nama,
-		"email" => $email,
-		"semester" => $semesterForm,
-		"tanggal" => $tanggal,
-		"jenis_pesan" => $jenisPesan,
-		"minat" => $minat,
-		"prodi" => $prodi,
-		"pesan" => $pesan,
-	];
-
-	// PRG: mencegah pengiriman POST berulang ketika halaman dimuat ulang.
-	header("Location: index.php#contact");
-	exit;
+	// Pemrosesan data formulir dilakukan di dalam blok ini.
 }
 
 // Mengamankan data sebelum ditampilkan kembali ke halaman HTML.
