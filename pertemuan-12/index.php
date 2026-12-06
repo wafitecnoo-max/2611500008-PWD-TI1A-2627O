@@ -122,8 +122,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		$errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 	}
 
-	// Menggabungkan pilihan minat menjadi satu teks.
-	$minat = implode(", ", $minatValid);
+	// Menyimpan input untuk ditampilkan kembali jika validasi gagal.
+	$oldInput = [
+		"nama" => $nama,
+		"email" => $email,
+		"semester" => $semesterForm,
+		"tanggal" => $tanggal,
+		"jenis_pesan" => $jenisPesan,
+		"minat" => $minatValid,
+		"prodi" => $prodi,
+		"pesan" => $pesan
+	];
+
+	if (count($errors) > 0) {
+		// Menyimpan pesan kesalahan dan input lama ke session.
+		$_SESSION["form_errors"] = $errors;
+		$_SESSION["old_input"] = $oldInput;
+		unset($_SESSION["status_validasi"]);
+	} else {
+		// Menggabungkan pilihan minat menjadi satu teks.
+		$minat = implode(", ", $minatValid);
+
+		// Menyiapkan kueri INSERT.
+		$sqlInsert = "INSERT INTO tbl_kontak_2611500008
+			(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+			VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+	}
 }
 
 // Mengamankan data sebelum ditampilkan kembali ke halaman HTML.
