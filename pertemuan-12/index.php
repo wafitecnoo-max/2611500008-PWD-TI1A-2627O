@@ -19,11 +19,6 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 	$dataKontak[] = $baris;
 }
 
-// P11: Pengujian sementara hasil pengambilan data.
-/* echo "<pre>";
-var_dump($dataKontak);
-echo "</pre>"; */
-
 // P12: Mengambil dan memvalidasi data formulir.
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -385,6 +380,8 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 			<?php endif; ?>
 
 			<form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
+				<p class="form-feedback" data-form-feedback aria-live="polite"></p>
+
 				<div class="form-group">
 					<label for="nama">Nama Lengkap</label><br />
 
@@ -469,7 +466,6 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 
 				<button type="submit">Kirim</button>
 				<button type="reset">Batal</button>
-				<p class="form-feedback" data-form-feedback aria-live="polite"></p>
 			</form>
 
 			<article id="hasilKontak" class="submission-result" aria-live="polite">
