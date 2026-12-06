@@ -1,6 +1,5 @@
 <?php
-// dimatikan pada P11
-// session_start();
+session_start(); # P12: diaktifkan kembali untuk flash message dan old input.
 
 require_once("fungsi.php"); // require_once() memastikan berkas tersedia dan tidak dimuat berulang kali.
 require_once("koneksi.php"); // P11
