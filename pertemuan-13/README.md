@@ -72,3 +72,29 @@ pegujian berhasil dan berjalan dengan baik
 **Status pengujian:** Berhasil
 **Catatan kendala:**
 Tidak ada
+
+## E.4 Pengujian Penerimaan dan Validasi Primary Key melalui GET
+
+**Hasil pengujian:**
+
+| Parameter ID | Kondisi yang Diuji        | Hasil Aktual              |
+| ------------ | ------------------------- | ------------------------- |
+| `7`          | Bilangan bulat positif    | Lolos validasi            |
+| `abc`        | Bukan bilangan bulat      | Ditolak                   |
+| `0`          | Di bawah batas minimal 1  | Ditolak                   |
+
+**Contoh URL yang diuji:**
+
+- ID valid: `index.php?id=9#contact`
+- ID tidak valid: `index.php?id=abc#contact`
+- ID tidak valid: `index.php?id=0#contact`
+
+**Catatan hasil pengujian:**
+
+id 7 tidak menghasilkan pesan 'ID data tidak valid.'
+sedangkan id '0' dan 'abc' menghasilkan 'ID data tidak valid.'
+
+**Status pengujian:** Berhasil
+
+**Catatan kendala:**
+Tidak ada
