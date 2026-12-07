@@ -184,3 +184,25 @@ Hasil larik: `["HTML", "CSS"]`
 **Status pemeriksaan:** Sesuai
 **Catatan kendala:**
 Tidak ada
+
+## G.3 Penerapan Nilai Awal pada Input dan Textarea
+**Elemen formulir yang diperbarui:**
+| Elemen | Sumber nilai | Pengamanan keluaran |
+| -------- | ------------------------ | ------------------- |
+| Nama | `$nilaiForm["nama"]` | `bersihkan()` |
+| Email | `$nilaiForm["email"]` | `bersihkan()` |
+| Semester | `$nilaiForm["semester"]` | `bersihkan()` |
+| Tanggal | `$ nilaiForm["tanggal"]` | `bersihkan()` |
+| Pesan | `$nilaiForm["pesan"]` | `bersihkan()` |
+**Hasil pemeriksaan kode:**
+- Input nama: Sesuai
+- Input email: Sesuai
+- Input semester: Sesuai
+- Input tanggal: Sesuai
+- Textarea pesan: Sesuai
+**Catatan hasil pemeriksaan:**
+penggunaan `$nilaiForm` dan `bersihkan()` pada kelima
+elemen berjalan dengan baik.
+**Status pemeriksaan:** Sesuai
+**Catatan kendala:**
+Tidak ada
