@@ -206,3 +206,28 @@ elemen berjalan dengan baik.
 **Status pemeriksaan:** Sesuai
 **Catatan kendala:**
 Tidak ada
+
+## G.4 Pengujian Prefill Radio, Checkbox, dan Select
+**Data pilihan pada record yang diuji:**
+- ID record: 8
+- Jenis pesan: Pertanyaan
+- Minat: HTML, CSS
+- Program studi: Sistem Informasi
+**Hasil pemeriksaan formulir edit:**
+| Elemen | Data pada record | Hasil tampilan |
+| -------------------- | ----------------------- | --------------------- |
+| Radio jenis pesan | 8 | Sesuai |
+| Checkbox HTML | Dipilih | Sesuai |
+| Checkbox CSS | Dipilih | Sesuai |
+| Select program studi | 8 | Sesuai |
+**Pemeriksaan formulir tambah:**
+- Radio jenis pesan: Sesuai
+- Checkbox minat: Sesuai
+- Select program studi: Sesuai
+**Catatan hasil pengujian:**
+pilihan yang ditampilkan pada formulir edit sesuai dengan
+data record dan mekanisme old input pada formulir tambah tetap berfungsi.
+**Status pengujian:** Berhasil
+**Catatan kendala:**
+Tidak ada
+
