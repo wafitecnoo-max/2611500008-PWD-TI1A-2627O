@@ -436,7 +436,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 				</p>
 			<?php endif; ?>
 
-			<form id="contactForm" class="js-contact-form" data-validation="contact" action="index.php" method="post" novalidate>
+			<form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>" <?= !$modeEdit ? 'data-validation="contact"' : '' ?> action="index.php" method="post" novalidate <?= $modeEdit ? 'onsubmit="return false;"' : '' ?>>
 				<p class="form-feedback" data-form-feedback aria-live="polite"></p>
 
 				<div class="form-group">
@@ -515,9 +515,15 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 					<textarea class="input-form" id="pesan" name="pesan" maxlength="300" placeholder="Tulis pesan Anda"
 required><?= bersihkan($nilaiForm["pesan"] ?? "") ?></textarea>
 				</div>
-
-				<button type="submit">Kirim</button>
-				<button type="reset">Batal</button>
+<?php if ($modeEdit): ?>
+	<p>
+Formulir edit sedang dalam tahap penyajian data.
+Penyimpanan perubahan akan diterapkan pada P14.
+</p>
+<?php else: ?>
+<button type="submit">Kirim</button>
+<button type="reset">Batal</button>
+<?php endif; ?>
 			</form>
 				<?php if (isset($_GET["id"])): ?> <p><?= bersihkan($pesanEdit); ?></p> <?php endif; ?>
 			<article id="hasilKontak" class="submission-result" aria-live="polite">
