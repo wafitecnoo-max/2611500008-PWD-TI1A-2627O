@@ -244,3 +244,13 @@ Rangkaian validasi baseline (dari `// Validasi nama.` sampai validasi pesan, 54 
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada
+
+## F.4 Penyusunan Nilai Masukan
+- Nama larik: `$oldInput`
+- Jumlah elemen: 8
+- Data yang disimpan: nama, email, semester, tanggal, jenis pesan, minat, program studi, dan pesan.
+**Hasil pemeriksaan aktual:**
+Larik `$oldInput` baseline sudah sesuai susunan modul sehingga tidak diubah: berada tepat setelah seluruh validasi, berisi 8 kunci `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan` yang namanya sama dengan atribut `name` elemen formulir. Nilai semester memakai `$semesterForm` (teks hasil `trim()`), nilai minat memakai `$minatValid` (larik hasil penyaringan dan `array_unique()`). Tidak ada larik baru dengan nama lain. `php -l` tanpa galat.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada
