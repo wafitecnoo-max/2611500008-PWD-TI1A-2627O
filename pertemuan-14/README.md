@@ -291,3 +291,12 @@ Tidak ada
 **Hasil pemeriksaan aktual:**
 Setelah blok `if ($stmtCek) { ... }` ditambahkan percabangan `if (!$recordAda) { ... } else { ... }` (baris 170-178). Jika record tidak ditemukan atau tidak dapat diperiksa, `$_SESSION["form_errors"]` diisi "Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa." dan `$_SESSION["old_input"]` diisi `$oldInput`. Jika record ada, `$minat = implode(", ", $minatValid)` dibentuk terlebih dahulu, lalu `$sqlUpdate = "UPDATE tbl_kontak_2611500008 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?"`. Kueri memakai satu tabel, memperbarui 8 kolom yang sama persis dengan kolom tabel di phpMyAdmin selain `id`, memakai 9 placeholder (8 nilai + 1 primary key), dan kondisi `WHERE id = ?`. `php -l` tanpa galat. Kueri belum dijalankan pada tahap ini.
 **Status:** Selesai
+
+## G.3 Persiapan Kueri UPDATE
+- Fungsi: `mysqli_prepare()`
+- Koneksi: `$koneksi`
+- Kueri: `$sqlUpdate`
+- Variabel statement: `$stmtUpdate`
+**Hasil pemeriksaan aktual:**
+Baris `$stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);` ditambahkan tepat setelah deklarasi `$sqlUpdate` (baris 177-178), di dalam cabang `else` dari `if (!$recordAda)`. Koneksi yang dipakai adalah `$koneksi` dari `koneksi.php` dan kueri yang disiapkan adalah `$sqlUpdate`; hasilnya disimpan pada `$stmtUpdate` untuk pengikatan parameter dan eksekusi pada tahap berikutnya. `php -l` tanpa galat.
+**Status:** Selesai

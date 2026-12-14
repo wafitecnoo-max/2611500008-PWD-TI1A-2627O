@@ -174,6 +174,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		} else {
 			$minat = implode(", ", $minatValid);
 			$sqlUpdate = "UPDATE tbl_kontak_2611500008 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?";
+			$stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
 		}
 	} else {
 		// Proses CREATE tetap dipertahankan.
