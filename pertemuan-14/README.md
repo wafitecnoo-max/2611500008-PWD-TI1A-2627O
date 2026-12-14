@@ -370,3 +370,16 @@ Tidak ada
 **Catatan hasil pemeriksaan:**
 Kondisi `$updateGagal` memeriksa `$_SESSION["form_errors"]`, sehingga keempat jalur kegagalan yang mengisi session tersebut (validasi gagal pada F.5, record tidak ditemukan pada G.2, prepare gagal pada G.6, dan eksekusi gagal pada G.5) semuanya mengembalikan peramban ke formulir edit record yang sama selama primary key valid. Pada aksi `tambah`, `$idUpdate` bernilai `null` dan `$updateGagal` selalu `false`, sehingga tujuan tetap `index.php#contact`. Hasil uji H.2 memperlihatkan tujuan ketika gagal memuat `?id=9` (dan `?id=999` untuk record yang tidak ada), sedangkan ketika berhasil tidak menyertakan parameter `id`. Tidak ada kode baru pada tahap ini.
 **Status:** Selesai
+
+## H.4 Penampilan Flash Message
+- Variabel pesan kesalahan: `$errors`
+- Variabel pesan keberhasilan: `$statusValidasi`
+- Tampilan pesan kesalahan: `form-feedback-error`
+- Tampilan pesan keberhasilan: `form-feedback-success`
+- Fungsi penanganan keluaran: `bersihkan()`
+**Hasil pemeriksaan aktual:**
+- Pesan kesalahan: Tersedia
+- Pesan keberhasilan: Tersedia
+- Posisi pesan: Sebelum formulir
+Blok `<?php if (count($errors) > 0): ?> <ul class="form-feedback-error"> ... <?php elseif ($statusValidasi !== ""): ?> <p class="form-feedback-success"> ... <?php endif; ?>` dari P12/P13 tetap dipertahankan dan berada tepat sebelum elemen pembuka `<form id="contactForm">` di bagian Kontak. Pesan kesalahan diprioritaskan (cabang `if`), pesan keberhasilan hanya tampil bila tidak ada kesalahan, dan keduanya dicetak melalui `bersihkan()`. Tidak ada elemen pesan baru. Pada uji G.6 dan H.2, kotak hijau "Perubahan data berhasil disimpan." dan kotak merah pesan kesalahan tampil di bagian Kontak setelah redirect.
+**Status:** Selesai
