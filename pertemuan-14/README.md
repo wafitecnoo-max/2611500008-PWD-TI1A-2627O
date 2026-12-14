@@ -420,3 +420,14 @@ Baris `$hasOldInput = isset($_SESSION["old_input"]);` ditambahkan tepat setelah 
 **Status pemeriksaan:** Sesuai
 **Catatan kendala:**
 Tidak ada
+
+## I.3 Penentuan Sumber Nilai Formulir
+**Hasil pemeriksaan kode:**
+- `$nilaiForm` menggunakan `$dataEdit` ketika record ditemukan dan tidak terdapat old input: Sesuai
+- `$nilaiForm` menggunakan `$oldInput` ketika old input tersedia: Sesuai
+- `$minatForm` menggunakan sumber nilai yang sesuai: Sesuai
+**Catatan hasil pemeriksaan:**
+`$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;` diganti menjadi `$nilaiForm = ($recordDitemukan && !$hasOldInput) ? $dataEdit : $oldInput;` dan kondisi `$minatForm` diganti menjadi `($recordDitemukan && !$hasOldInput)` dengan cabang yang sama seperti baseline (`array_map("trim", explode(",", $dataEdit["minat"]))` atau `$oldInput["minat"] ?? []`). Keduanya tetap berada setelah pengambilan nilai session dan penentuan `$modeEdit`/`$recordDitemukan`. Akibatnya masukan terakhir pengguna diprioritaskan bila ada, dan data record dari basis data dipakai bila belum ada masukan sebelumnya. `php -l` tanpa galat. Pengujian tampilan dilakukan pada I.4.
+**Status pemeriksaan:** Sesuai
+**Catatan kendala:**
+Tidak ada
