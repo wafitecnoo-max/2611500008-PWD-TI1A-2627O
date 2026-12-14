@@ -345,5 +345,18 @@ Tidak ada
 - Penghentian pemrosesan: `exit`
 - Penyimpanan pesan sementara: Session
 **Hasil pemeriksaan aktual:**
-`session_start()` berada di baris 2. Formulir tambah dan edit memakai satu elemen `<form id="contactForm" ... action="index.php" method="post">` (baris 489). Seluruh pemrosesan POST berada di blok `if ($_SERVER["REQUEST_METHOD"] === "POST")` (baris 71-212), jauh sebelum keluaran HTML `<!doctype html>` (baris 280), sehingga `header()` masih dapat dikirim. Setiap jalur POST diakhiri `header("Location: ...")` + `exit`: aksi tidak valid (baris 79-80), primary key tidak valid (baris 92-93), dan akhir blok POST (baris 210-211). Pesan hasil proses dan nilai masukan disimpan di `$_SESSION` lalu dibaca pada permintaan GET setelah redirect. Tidak ada kode yang ditambahkan pada tahap ini; alur POST → redirect → GET sudah terlihat pada uji `curl` G.6 (POST menghasilkan 302, GET berikutnya menampilkan pesan, dan muat ulang tidak mengirim ulang POST).
+`session_start()` berada di baris 2. Formulir tambah dan edit memakai satu elemen `<form id="contactForm" ... action="index.php" method="post">` (baris 460). Seluruh pemrosesan POST berada di blok `if ($_SERVER["REQUEST_METHOD"] === "POST")` (baris 71-260), jauh sebelum keluaran HTML `<!doctype html>` (baris 327), sehingga `header()` masih dapat dikirim. Setiap jalur POST diakhiri `header("Location: ...")` + `exit`: aksi tidak valid (baris 80-81), primary key tidak valid (baris 93-94), dan akhir blok POST (baris 258-259). Pesan hasil proses dan nilai masukan disimpan di `$_SESSION` lalu dibaca pada permintaan GET setelah redirect. Tidak ada kode yang ditambahkan pada tahap ini; alur POST → redirect → GET sudah terlihat pada uji `curl` G.6 (POST menghasilkan 302, GET berikutnya menampilkan pesan, dan muat ulang tidak mengirim ulang POST).
 **Status:** Selesai
+
+## H.2 Penentuan Tujuan Redirect
+- Variabel pemeriksaan: `$updateGagal`
+- Kondisi: Aksi `update` dan terdapat pesan kesalahan.
+- Tujuan ketika UPDATE gagal: `index.php?id={id}#contact`
+- Tujuan ketika UPDATE berhasil: `index.php#contact`
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+**Hasil pemeriksaan aktual:**
+Redirect lama `header("Location: index.php#contact"); exit;` di akhir blok POST diganti dengan `$updateGagal = ($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0);`, `$tujuan` (`index.php?id=` . `$idUpdate` . `#contact` bila gagal, `index.php#contact` bila tidak), lalu satu `header("Location: " . $tujuan); exit;` (baris 257-265). Di dalam blok POST hanya ada tiga `header()`: dua milik penolakan aksi/primary key tidak valid (bagian E, diikuti `exit`) dan satu di akhir blok, sehingga tidak ada redirect ganda. `php -l` tanpa galat. Uji `curl` (semua HTTP 302): update id 9 dengan semester 0 → `index.php?id=9#contact` dan halaman edit menampilkan "Semester harus berupa angka 1 sampai 14."; update id 999 (record tidak ada) → `index.php?id=999#contact`; update id 9 data valid → `index.php#contact`; tambah tidak valid, update id 0, dan aksi `hapus` → `index.php#contact`. Jumlah record tetap 9.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada
