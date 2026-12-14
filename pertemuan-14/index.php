@@ -436,6 +436,12 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
 			<?php endif; ?>
 
 			<form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>" <?= !$modeEdit ? 'data-validation="contact"' : '' ?> action="index.php" method="post" novalidate>
+				<?php if ($modeEdit && $recordDitemukan): ?>
+<input type="hidden" name="aksi" value="update" />
+<input type="hidden" name="id" value="<?= bersihkan($dataEdit["id"]); ?>" />
+<?php elseif (!$modeEdit): ?>
+<input type="hidden" name="aksi" value="tambah" />
+<?php endif; ?>
 				<p class="form-feedback" data-form-feedback aria-live="polite"></p>
 
 				<div class="form-group">
