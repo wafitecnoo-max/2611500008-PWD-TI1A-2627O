@@ -217,3 +217,14 @@ Pengambilan 7 data teks (baris 99-105) disesuaikan menjadi satu baris per variab
 **Status:** Selesai
 **Catatan kendala:**
 Sebelum tahap ini `index.php` P14 tidak dapat dijalankan: `php -l` dan peramban menampilkan `Parse error: Unmatched '}' on line 260`. Penyebabnya satu kurung kurawal `}` berlebih (baris 94, sisa penambahan kode E.3) yang menutup blok `if ($_SERVER["REQUEST_METHOD"] === "POST")` terlalu dini. Kurung tersebut dihapus dan indentasi blok POST dirapikan tanpa mengubah logika E.2-E.3.
+
+## F.2 Normalisasi Data Masukan
+- Normalisasi teks: `trim()`
+- Pembatasan checkbox: `in_array()` dengan nilai `HTML` dan `CSS`
+- Penghapusan duplikasi: `array_unique()`
+- Penyusunan ulang indeks: `array_values()`
+**Hasil pemeriksaan aktual:**
+Ketujuh data teks (baris 99-105) memakai `trim()` sehingga spasi di awal dan akhir masukan dihapus. Pilihan checkbox dibatasi pada `HTML` dan `CSS` melalui `in_array($pilihan, ["HTML", "CSS"], true)` di dalam `foreach` (baris 112), lalu baris `$minatValid = array_values(array_unique($minatValid));` (baris 117) berada tepat setelah `foreach` dan masih di dalam blok `if ($_SERVER["REQUEST_METHOD"] === "POST")` (baris 71), bukan di luar blok POST. Tidak ada blok normalisasi baru yang ditambahkan; pemeriksaan dilakukan terhadap kode, pengujian lewat formulir dilakukan setelah alur pemrosesan selesai.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada
