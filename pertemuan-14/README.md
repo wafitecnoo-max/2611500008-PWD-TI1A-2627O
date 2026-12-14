@@ -360,3 +360,13 @@ Redirect lama `header("Location: index.php#contact"); exit;` di akhir blok POST 
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada
+
+## H.3 Pemertahanan Konteks Edit
+**Hasil pemeriksaan kode:**
+- Kondisi kegagalan UPDATE: Sesuai
+- Primary key disertakan pada tujuan redirect ketika gagal: Ya
+- Tujuan redirect ketika gagal: `index.php?id={id}#contact`
+- Tujuan redirect ketika berhasil: `index.php#contact`
+**Catatan hasil pemeriksaan:**
+Kondisi `$updateGagal` memeriksa `$_SESSION["form_errors"]`, sehingga keempat jalur kegagalan yang mengisi session tersebut (validasi gagal pada F.5, record tidak ditemukan pada G.2, prepare gagal pada G.6, dan eksekusi gagal pada G.5) semuanya mengembalikan peramban ke formulir edit record yang sama selama primary key valid. Pada aksi `tambah`, `$idUpdate` bernilai `null` dan `$updateGagal` selalu `false`, sehingga tujuan tetap `index.php#contact`. Hasil uji H.2 memperlihatkan tujuan ketika gagal memuat `?id=9` (dan `?id=999` untuk record yang tidak ada), sedangkan ketika berhasil tidak menyertakan parameter `id`. Tidak ada kode baru pada tahap ini.
+**Status:** Selesai
