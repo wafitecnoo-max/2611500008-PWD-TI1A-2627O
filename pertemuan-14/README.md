@@ -468,3 +468,17 @@ Tidak ada
 **Status pengujian:** Berhasil
 **Catatan kendala:**
 Pemblokiran tampilan formulir untuk primary key tidak valid belum terlihat pada tahap ini karena kondisi `if (!$blokirForm)` baru diterapkan pada J.3 sesuai urutan modul.
+
+## J.1 Memastikan Pemisahan Aksi Formulir
+**Hasil pemeriksaan formulir tambah:**
+- Nilai `aksi`: tambah
+- Primary key: Tidak dikirimkan
+**Hasil pemeriksaan formulir edit:**
+- Nilai `aksi`: update
+- Primary key: 9
+**Hasil pemeriksaan record tidak ditemukan:**
+- Aksi UPDATE: Tidak dikirimkan
+- Primary key UPDATE: Tidak dikirimkan
+**Catatan hasil pemeriksaan:**
+Kode hidden input dari D.3 tetap berada tepat setelah elemen pembuka `<form>` dan sebelum `<p class="form-feedback">`: `if ($modeEdit && $recordDitemukan)` mengirim `aksi=update` dan `id` dari `$dataEdit["id"]`, `elseif (!$modeEdit)` mengirim `aksi=tambah`. Pemeriksaan HTML yang dihasilkan: mode tambah (`index.php`) memuat `<input type="hidden" name="aksi" value="tambah">` tanpa input `id`; mode edit `?id=9` memuat `aksi=update` dan `id=9`; mode edit `?id=999` (record tidak ada) tidak memuat input `aksi` maupun `id`. Nilai ini pula yang diproses blok POST (uji G.6/H.2: aksi `update` masuk cabang UPDATE, aksi `tambah` masuk cabang CREATE, aksi lain ditolak).
+**Status:** Selesai
