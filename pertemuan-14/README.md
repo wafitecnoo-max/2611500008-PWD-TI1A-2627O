@@ -281,3 +281,13 @@ Kode pemeriksaan ditambahkan di dalam cabang `elseif ($aksiForm === "update")` (
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada
+
+## G.2 Penyusunan Kueri UPDATE
+- Nama tabel: `tbl_kontak_2611500008`
+- Variabel kueri: `$sqlUpdate`
+- Jumlah atribut yang diperbarui: 8
+- Kondisi record: `WHERE id = ?`
+- Penggabungan pilihan minat: `implode(", ", $minatValid)`
+**Hasil pemeriksaan aktual:**
+Setelah blok `if ($stmtCek) { ... }` ditambahkan percabangan `if (!$recordAda) { ... } else { ... }` (baris 170-178). Jika record tidak ditemukan atau tidak dapat diperiksa, `$_SESSION["form_errors"]` diisi "Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa." dan `$_SESSION["old_input"]` diisi `$oldInput`. Jika record ada, `$minat = implode(", ", $minatValid)` dibentuk terlebih dahulu, lalu `$sqlUpdate = "UPDATE tbl_kontak_2611500008 SET nama = ?, email = ?, semester = ?, tanggal = ?, jenis_pesan = ?, minat = ?, prodi = ?, pesan = ? WHERE id = ?"`. Kueri memakai satu tabel, memperbarui 8 kolom yang sama persis dengan kolom tabel di phpMyAdmin selain `id`, memakai 9 placeholder (8 nilai + 1 primary key), dan kondisi `WHERE id = ?`. `php -l` tanpa galat. Kueri belum dijalankan pada tahap ini.
+**Status:** Selesai
