@@ -507,3 +507,19 @@ Kondisi `if ($modeEdit && $recordDitemukan)` dipakai pada hidden input `aksi`/`i
 **Catatan hasil pengujian:**
 `<?php if (!$blokirForm): ?>` ditambahkan tepat sebelum elemen pembuka `<form id="contactForm">` dan `<?php endif; ?>` tepat setelah `</form>`; seluruh isi formulir tidak diubah. Uji: (1) kondisi normal, `index.php` HTTP 200 dan formulir tampil; (2) ditambahkan sementara `$blokirForm = true; #sementara` setelah pengambilan `$_SESSION["blokir_form"]` dan sebelum `unset()`, halaman dimuat ulang → formulir tidak tampil, sedangkan judul Kontak dan daftar data kontak tetap tampil; (3) baris sementara dihapus, `php -l` tanpa galat, halaman dimuat ulang → formulir tampil kembali; `git diff` hanya memuat dua baris `if`/`endif`. (4) Uji pemblokiran nyata: POST `aksi=hapus` → 302, halaman berikutnya menampilkan "Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan." tanpa formulir; POST `aksi=update&id=abc` → 302, menampilkan "ID data tidak valid. Perubahan tidak dapat disimpan." tanpa formulir (melengkapi catatan I.5). Pada GET berikutnya pesan hilang dan formulir tampil kembali karena session `blokir_form` sudah dihapus.
 **Status:** Selesai
+
+## J.4 Memverifikasi Hasil UPDATE melalui READ
+**Data record yang diuji:**
+- ID record: 9
+- Nama sebelum UPDATE: juli
+- Nama setelah UPDATE: Juli Hasil UPDATE P14
+**Hasil pengujian:**
+- Proses UPDATE: Berhasil
+- Pesan keberhasilan: Ditampilkan
+- Data terbaru pada READ: Ditampilkan
+- Kesesuaian data hasil READ: Sesuai
+**Catatan hasil pengujian:**
+Pengujian lewat peramban (panel peramban Claude di aplikasi desktop, JavaScript aktif). Di halaman P14 dipilih tautan Edit pada record id 9 (`index.php?id=9#contact`); formulir edit menampilkan data record (nama "juli", semester 1, minat HTML, prodi TI). Tiga atribut diubah: nama menjadi "Juli Hasil UPDATE P14", semester menjadi 2, dan checkbox CSS dicentang (minat menjadi HTML dan CSS); atribut lain dibiarkan. Setelah tombol Simpan Perubahan ditekan, peramban diarahkan ke `index.php#contact`, kotak hijau "Perubahan data berhasil disimpan." tampil di atas formulir tambah yang kosong, dan bagian "Data Kontak dari Basis Data" menampilkan record id 9 dengan Nama "Juli Hasil UPDATE P14", Semester 2, Topik "HTML, CSS"; email, tanggal, jenis pesan, prodi, dan pesan tidak berubah. Pemeriksaan langsung di MySQL (`SELECT ... WHERE id = 9`) menunjukkan nilai yang sama dan jumlah record tetap 9 (tidak ada record baru). Setelah halaman dibuka ulang, pesan keberhasilan tidak muncul lagi (flash satu kali) dan data terbaru tetap tampil pada READ.
+**Status:** Berhasil
+**Catatan kendala:**
+Tidak ada
