@@ -383,3 +383,16 @@ Kondisi `$updateGagal` memeriksa `$_SESSION["form_errors"]`, sehingga keempat ja
 - Posisi pesan: Sebelum formulir
 Blok `<?php if (count($errors) > 0): ?> <ul class="form-feedback-error"> ... <?php elseif ($statusValidasi !== ""): ?> <p class="form-feedback-success"> ... <?php endif; ?>` dari P12/P13 tetap dipertahankan dan berada tepat sebelum elemen pembuka `<form id="contactForm">` di bagian Kontak. Pesan kesalahan diprioritaskan (cabang `if`), pesan keberhasilan hanya tampil bila tidak ada kesalahan, dan keduanya dicetak melalui `bersihkan()`. Tidak ada elemen pesan baru. Pada uji G.6 dan H.2, kotak hijau "Perubahan data berhasil disimpan." dan kotak merah pesan kesalahan tampil di bagian Kontak setelah redirect.
 **Status:** Selesai
+
+## H.5 Pengelolaan Flash Message dan Session
+**Hasil pemeriksaan aktual:**
+- Pengambilan `form_errors`: Sesuai
+- Pengambilan `status_validasi`: Sesuai
+- Pengambilan `old_input`: Sesuai
+- Pemeriksaan `hasOldInput`: Belum sesuai (baris `$hasOldInput` ditambahkan pada tahap I.2 sesuai urutan modul)
+- Pengambilan `blokir_form`: Sesuai
+- Penghapusan session setelah diambil: Sesuai
+Blok pengambilan session baseline (`$errors`, `$statusValidasi`, `$oldInput`) dipertahankan, lalu ditambahkan `$blokirForm = $_SESSION["blokir_form"] ?? false;` (ditandai `// P14`) sebelum bagian `unset()`, dan `unset($_SESSION["blokir_form"]);` (ditandai `// P14`) setelah tiga `unset()` baseline. Nilai `$blokirForm` diambil sebelum session-nya dihapus sehingga tetap tersedia untuk bagian HTML (dipakai pada J.3). Blok ini berada setelah blok POST dan sebelum penentuan mode formulir (`// P13: Menentukan mode formulir dan status record.`). `php -l` tanpa galat; halaman tetap HTTP 200.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada
