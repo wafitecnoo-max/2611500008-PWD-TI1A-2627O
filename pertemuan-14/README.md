@@ -497,3 +497,13 @@ Kode hidden input dari D.3 tetap berada tepat setelah elemen pembuka `<form>` da
 **Catatan hasil pengujian:**
 Kondisi `if ($modeEdit && $recordDitemukan)` dipakai pada hidden input `aksi`/`id` dan pada tombol Simpan Perubahan + tautan `<a href="index.php#contact">Batal</a>`; `elseif (!$modeEdit)` menampilkan tombol Kirim dan Batal (reset). Uji: `?id=9` menampilkan data awal record, tombol Simpan Perubahan, dan tautan Batal yang mengarah ke `index.php#contact`; `?id=999` menampilkan pesan "Data dengan ID tersebut tidak ditemukan." lewat `$pesanEdit`, elemen formulir masih tampil tetapi tanpa tombol pengiriman dan tanpa hidden input UPDATE; mode tambah menampilkan tombol Kirim dan Batal. Tidak ada elemen formulir lain yang diubah.
 **Status:** Selesai
+
+## J.3 Menerapkan dan Menguji Kondisi Penampilan Formulir
+- Kondisi penampilan: `if (!$blokirForm)`
+- Pengujian kondisi normal: Formulir ditampilkan
+- Pengujian sementara `$blokirForm = true`: Formulir disembunyikan
+- Setelah perintah sementara dihapus: Formulir ditampilkan
+- Perintah pengujian sementara: Sudah dihapus
+**Catatan hasil pengujian:**
+`<?php if (!$blokirForm): ?>` ditambahkan tepat sebelum elemen pembuka `<form id="contactForm">` dan `<?php endif; ?>` tepat setelah `</form>`; seluruh isi formulir tidak diubah. Uji: (1) kondisi normal, `index.php` HTTP 200 dan formulir tampil; (2) ditambahkan sementara `$blokirForm = true; #sementara` setelah pengambilan `$_SESSION["blokir_form"]` dan sebelum `unset()`, halaman dimuat ulang → formulir tidak tampil, sedangkan judul Kontak dan daftar data kontak tetap tampil; (3) baris sementara dihapus, `php -l` tanpa galat, halaman dimuat ulang → formulir tampil kembali; `git diff` hanya memuat dua baris `if`/`endif`. (4) Uji pemblokiran nyata: POST `aksi=hapus` → 302, halaman berikutnya menampilkan "Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan." tanpa formulir; POST `aksi=update&id=abc` → 302, menampilkan "ID data tidak valid. Perubahan tidak dapat disimpan." tanpa formulir (melengkapi catatan I.5). Pada GET berikutnya pesan hilang dan formulir tampil kembali karena session `blokir_form` sudah dihapus.
+**Status:** Selesai
