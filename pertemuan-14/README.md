@@ -482,3 +482,18 @@ Pemblokiran tampilan formulir untuk primary key tidak valid belum terlihat pada 
 **Catatan hasil pemeriksaan:**
 Kode hidden input dari D.3 tetap berada tepat setelah elemen pembuka `<form>` dan sebelum `<p class="form-feedback">`: `if ($modeEdit && $recordDitemukan)` mengirim `aksi=update` dan `id` dari `$dataEdit["id"]`, `elseif (!$modeEdit)` mengirim `aksi=tambah`. Pemeriksaan HTML yang dihasilkan: mode tambah (`index.php`) memuat `<input type="hidden" name="aksi" value="tambah">` tanpa input `id`; mode edit `?id=9` memuat `aksi=update` dan `id=9`; mode edit `?id=999` (record tidak ada) tidak memuat input `aksi` maupun `id`. Nilai ini pula yang diproses blok POST (uji G.6/H.2: aksi `update` masuk cabang UPDATE, aksi `tambah` masuk cabang CREATE, aksi lain ditolak).
 **Status:** Selesai
+
+## J.2 Memastikan Formulir Edit Berdasarkan Record
+**Hasil pemeriksaan record ditemukan:**
+- Data awal formulir: Ditampilkan
+- Tombol Simpan Perubahan: Ditampilkan
+- Tautan Batal: Ditampilkan
+**Hasil pemeriksaan record tidak ditemukan:**
+- Pesan data tidak ditemukan: Ditampilkan
+- Tombol pengiriman formulir: Tidak ditampilkan
+**Hasil pemeriksaan mode tambah:**
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+**Catatan hasil pengujian:**
+Kondisi `if ($modeEdit && $recordDitemukan)` dipakai pada hidden input `aksi`/`id` dan pada tombol Simpan Perubahan + tautan `<a href="index.php#contact">Batal</a>`; `elseif (!$modeEdit)` menampilkan tombol Kirim dan Batal (reset). Uji: `?id=9` menampilkan data awal record, tombol Simpan Perubahan, dan tautan Batal yang mengarah ke `index.php#contact`; `?id=999` menampilkan pesan "Data dengan ID tersebut tidak ditemukan." lewat `$pesanEdit`, elemen formulir masih tampil tetapi tanpa tombol pengiriman dan tanpa hidden input UPDATE; mode tambah menampilkan tombol Kirim dan Batal. Tidak ada elemen formulir lain yang diubah.
+**Status:** Selesai
