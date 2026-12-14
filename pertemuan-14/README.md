@@ -452,3 +452,19 @@ Pengujian lewat `curl` dengan cookie session terhadap `index.php?id=9`. (1) Form
 **Status pengujian:** Berhasil
 **Catatan kendala:**
 Tidak ada
+
+## I.5 Pengujian Primary Key dan Record Tidak Ditemukan
+**Hasil pengujian primary key tidak valid:**
+- ID yang diuji: abc (lewat GET `?id=abc`) dan abc (lewat POST `aksi=update&id=abc`)
+- Pesan kesalahan: Ditampilkan
+- Formulir: Tidak diblokir (lihat catatan)
+**Hasil pengujian record tidak ditemukan:**
+- ID yang diuji: 999
+- Pesan kesalahan: Ditampilkan
+- Formulir edit: Ditampilkan
+- Tombol Simpan Perubahan: Tidak ditampilkan
+**Catatan hasil pengujian:**
+(a) `GET index.php?id=abc` → HTTP 200, `$pesanEdit` menampilkan "ID data tidak valid."; formulir masih tampil tetapi tanpa hidden `aksi`/`id` dan tanpa tombol pengiriman. `POST aksi=update&id=abc` → HTTP 302 ke `index.php#contact`, halaman berikutnya menampilkan "ID data tidak valid. Perubahan tidak dapat disimpan." dan session `blokir_form` terisi; namun formulir masih tampil karena kondisi `if (!$blokirForm)` pada bagian HTML baru ditambahkan pada tahap J.3 (diuji ulang di sana). (b) `GET index.php?id=999` → HTTP 200, pesan "Data dengan ID tersebut tidak ditemukan." tampil, formulir edit tampil dengan nilai kosong, tanpa hidden `aksi`/`id`, tanpa tombol Simpan Perubahan maupun Kirim karena `$recordDitemukan` bernilai `false`. Perbedaan penanganan sesuai modul: primary key tidak valid → pesan + pemblokiran formulir (POST), record tidak ditemukan → pesan tanpa tindakan simpan.
+**Status pengujian:** Berhasil
+**Catatan kendala:**
+Pemblokiran tampilan formulir untuk primary key tidak valid belum terlihat pada tahap ini karena kondisi `if (!$blokirForm)` baru diterapkan pada J.3 sesuai urutan modul.
