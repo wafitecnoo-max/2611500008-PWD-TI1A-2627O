@@ -228,3 +228,19 @@ Ketujuh data teks (baris 99-105) memakai `trim()` sehingga spasi di awal dan akh
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada
+
+## F.3 Validasi Data Masukan
+Validasi sisi peladen telah disesuaikan untuk memeriksa nama, email, semester, tanggal, jenis pesan, minat, program studi, dan pesan.
+**Hasil pemeriksaan aktual:**
+- Nama: Sesuai
+- Email: Sesuai
+- Semester: Sesuai
+- Tanggal: Sesuai
+- Jenis pesan: Sesuai
+- Minat: Sesuai
+- Program studi: Sesuai
+- Pesan: Sesuai
+Rangkaian validasi baseline (dari `// Validasi nama.` sampai validasi pesan, 54 baris) diganti dengan blok `// Validasi sisi peladen (diperbarui di P14).` (15 baris) tepat setelah `$minatValid = array_values(array_unique($minatValid));`. Aturan sama dengan P12: nama 3-50 karakter, email `FILTER_VALIDATE_EMAIL`, semester `FILTER_VALIDATE_INT` 1-14 (hasil di `$semesterValid`), tanggal `preg_match()` + `checkdate()`, jenis pesan dan prodi `in_array()` strict, minimal satu minat, pesan wajib maksimal 300 karakter. Setiap pesan kesalahan hanya muncul satu kali di `index.php` (tidak ada validasi baseline yang tertinggal/ganda). `php -l` tanpa galat. Uji dengan `curl`: POST `aksi=tambah` berisi nama "Wa", email "wafi.salah", semester 0, tanggal 2026-02-30, jenis pesan "keluhan", minat "PHP", prodi "MI", pesan kosong menghasilkan HTTP 302 ke `index.php#contact`, dan halaman berikutnya menampilkan 8 pesan kesalahan yang sesuai; jumlah record tetap 9.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada
