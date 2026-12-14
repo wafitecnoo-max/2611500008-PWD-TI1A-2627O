@@ -337,3 +337,13 @@ Uji awal dengan `curl` (redirect masih memakai `index.php#contact` baseline): (1
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada
+
+## H.1 Memahami Pola PRG
+- Metode pengiriman formulir: POST
+- Metode setelah redirect: GET
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+- Penyimpanan pesan sementara: Session
+**Hasil pemeriksaan aktual:**
+`session_start()` berada di baris 2. Formulir tambah dan edit memakai satu elemen `<form id="contactForm" ... action="index.php" method="post">` (baris 489). Seluruh pemrosesan POST berada di blok `if ($_SERVER["REQUEST_METHOD"] === "POST")` (baris 71-212), jauh sebelum keluaran HTML `<!doctype html>` (baris 280), sehingga `header()` masih dapat dikirim. Setiap jalur POST diakhiri `header("Location: ...")` + `exit`: aksi tidak valid (baris 79-80), primary key tidak valid (baris 92-93), dan akhir blok POST (baris 210-211). Pesan hasil proses dan nilai masukan disimpan di `$_SESSION` lalu dibaca pada permintaan GET setelah redirect. Tidak ada kode yang ditambahkan pada tahap ini; alur POST → redirect → GET sudah terlihat pada uji `curl` G.6 (POST menghasilkan 302, GET berikutnya menampilkan pesan, dan muat ulang tidak mengirim ulang POST).
+**Status:** Selesai
