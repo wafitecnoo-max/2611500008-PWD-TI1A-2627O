@@ -266,3 +266,18 @@ Percabangan setelah `$oldInput` disusun menjadi satu struktur `if (count($errors
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada
+
+## G.1 Pemeriksaan Keberadaan Record
+- Berkas: `index.php`
+- Variabel kueri: `$sqlCek`
+- Tabel: `tbl_kontak_2611500008`
+- Kondisi pencarian: `WHERE id = ?`
+- Variabel statement: `$stmtCek`
+- Variabel hasil pemeriksaan: `$recordAda`
+- Parameter: `$idUpdate`
+- Tipe parameter: `i`
+**Hasil pemeriksaan aktual:**
+Kode pemeriksaan ditambahkan di dalam cabang `elseif ($aksiForm === "update")` (baris 152-168): `$sqlCek = "SELECT id FROM tbl_kontak_2611500008 WHERE id = ?"` memakai placeholder, bukan menggabungkan nilai primary key ke dalam SQL. `$stmtCek = mysqli_prepare($koneksi, $sqlCek)`, `$recordAda` bernilai awal `false`; jika statement siap, `$idUpdate` diikat dengan tipe `i`, dieksekusi, hasilnya diambil dengan `mysqli_stmt_get_result()`, `$recordAda` menjadi `true` hanya bila `mysqli_num_rows($hasilCek) === 1`, lalu hasil dibebaskan dan statement ditutup. `php -l` tanpa galat. Hasil `$recordAda` belum dipakai pada tahap ini (dipakai di G.2).
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada
