@@ -115,3 +115,13 @@ pengembangan P14.
 pemeriksaan berjalan lancar 
 **Status pemeriksaan:** Selesai
 
+## D.2 Mengaktifkan Pengiriman Formulir Edit
+- Berkas: `index.php`
+- Lokasi perubahan: Elemen pembuka `#contactForm`
+- Metode pengiriman: `POST`
+- Atribut `onsubmit="return false;"`: Sudah dihapus
+**Hasil pemeriksaan aktual:**
+berhasil
+**Status:** Selesai
+**Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key akan ditambahkan
+pada tahap berikutnya.
