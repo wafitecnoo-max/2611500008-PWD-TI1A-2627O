@@ -310,3 +310,14 @@ Baris `$stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);` ditambahkan tepat se
 **Hasil pemeriksaan aktual:**
 Setelah `$stmtUpdate = mysqli_prepare(...)` ditambahkan kondisi `if ($stmtUpdate) { mysqli_stmt_bind_param(...); }` (baris 178-192). Urutan variabel yang diikat sama dengan urutan placeholder `$sqlUpdate`: `$nama`, `$email`, `$semesterValid`, `$tanggal`, `$jenisPesan`, `$minat`, `$prodi`, `$pesan`, lalu `$idUpdate` untuk `WHERE id = ?`. String tipe `"ssisssssi"` berjumlah 9 karakter sesuai 9 placeholder: `i` ketiga untuk `semester` (integer hasil `FILTER_VALIDATE_INT`) dan `i` terakhir untuk primary key, lainnya `s`. `php -l` tanpa galat. Statement belum dieksekusi pada tahap ini.
 **Status:** Selesai
+
+## G.5 Eksekusi Kueri UPDATE
+- Fungsi eksekusi: `mysqli_stmt_execute()`
+- Statement: `$stmtUpdate`
+- Pesan keberhasilan: `$_SESSION["status_validasi"]`
+- Pesan kegagalan: `$_SESSION["form_errors"]`
+- Pemertahanan nilai masukan: `$_SESSION["old_input"]`
+- Penutupan statement: `mysqli_stmt_close()`
+**Hasil pemeriksaan aktual:**
+Di dalam `if ($stmtUpdate)`, setelah `mysqli_stmt_bind_param()`, ditambahkan `if (mysqli_stmt_execute($stmtUpdate)) { ... } else { ... }` lalu `mysqli_stmt_close($stmtUpdate);` (baris 193-202). Jika eksekusi berhasil, `$_SESSION["status_validasi"]` diisi "Perubahan data berhasil disimpan." dan `form_errors` serta `old_input` dihapus dengan satu `unset()`. Jika gagal, `$_SESSION["form_errors"]` diisi "Perubahan data gagal disimpan ke database." dan `$_SESSION["old_input"]` diisi `$oldInput`. Statement ditutup setelah kedua cabang. `php -l` tanpa galat. Pengujian keberhasilan UPDATE lewat formulir dilakukan setelah alur redirect selesai (bagian H-J).
+**Status:** Selesai
