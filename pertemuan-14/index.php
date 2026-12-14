@@ -199,6 +199,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 				}
 
 				mysqli_stmt_close($stmtUpdate);
+			} else {
+				$_SESSION["form_errors"] = ["Kueri UPDATE gagal disiapkan."];
+				$_SESSION["old_input"] = $oldInput;
 			}
 		}
 	} else {

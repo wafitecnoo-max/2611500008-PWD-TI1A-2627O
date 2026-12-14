@@ -321,3 +321,19 @@ Setelah `$stmtUpdate = mysqli_prepare(...)` ditambahkan kondisi `if ($stmtUpdate
 **Hasil pemeriksaan aktual:**
 Di dalam `if ($stmtUpdate)`, setelah `mysqli_stmt_bind_param()`, ditambahkan `if (mysqli_stmt_execute($stmtUpdate)) { ... } else { ... }` lalu `mysqli_stmt_close($stmtUpdate);` (baris 193-202). Jika eksekusi berhasil, `$_SESSION["status_validasi"]` diisi "Perubahan data berhasil disimpan." dan `form_errors` serta `old_input` dihapus dengan satu `unset()`. Jika gagal, `$_SESSION["form_errors"]` diisi "Perubahan data gagal disimpan ke database." dan `$_SESSION["old_input"]` diisi `$oldInput`. Statement ditutup setelah kedua cabang. `php -l` tanpa galat. Pengujian keberhasilan UPDATE lewat formulir dilakukan setelah alur redirect selesai (bagian H-J).
 **Status:** Selesai
+
+## G.6 Penanganan Hasil dan Kegagalan UPDATE
+**Hasil pemeriksaan kode:**
+- Record tidak ditemukan atau tidak dapat diperiksa: Ditangani
+- Kueri UPDATE gagal disiapkan: Ditangani
+- Eksekusi UPDATE gagal: Ditangani
+- Eksekusi UPDATE berhasil: Ditangani
+- Nilai masukan dipertahankan ketika gagal: Ya
+- Statement ditutup: Ya
+- Kode CREATE P13 tetap dipertahankan: Ya
+**Catatan hasil pemeriksaan:**
+Cabang `else` dari `if ($stmtUpdate)` ditambahkan (baris 202-205): jika `mysqli_prepare()` gagal, `$_SESSION["form_errors"]` diisi "Kueri UPDATE gagal disiapkan." dan `$_SESSION["old_input"]` diisi `$oldInput`. Susunan akhir blok POST sama dengan struktur modul: `if (count($errors) > 0)` → `elseif ($aksiForm === "update")` berisi pemeriksaan record (`$stmtCek`), percabangan `!$recordAda`, kueri `UPDATE ... WHERE id = ?`, `mysqli_prepare`, bind 9 parameter `"ssisssssi"`, `mysqli_stmt_execute` dengan cabang berhasil/gagal, `mysqli_stmt_close`, dan `else` prepare gagal → `else` berisi seluruh kode INSERT baseline (tidak diganti komentar). Kedua statement (`$stmtCek`, `$stmtUpdate`) ditutup setelah dipakai. `php -l` tanpa galat.
+Uji awal dengan `curl` (redirect masih memakai `index.php#contact` baseline): (1) POST `aksi=update&id=9` dengan data yang sama persis dengan record → HTTP 302, halaman berikutnya menampilkan "Perubahan data berhasil disimpan.", isi record id 9 dan jumlah record (9) tidak berubah, dan pada GET berikutnya pesan tidak muncul lagi; (2) POST `aksi=update&id=999` → HTTP 302, pesan "Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa." tampil dan nilai masukan (nama "Tidak Ada") terisi kembali di formulir, jumlah record tetap 9. Kegagalan `mysqli_prepare()` dan `mysqli_stmt_execute()` hanya diperiksa lewat kode karena tidak dapat direproduksi tanpa mengubah struktur tabel. Pengujian integrasi UPDATE lewat formulir dilakukan pada J.4.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada
