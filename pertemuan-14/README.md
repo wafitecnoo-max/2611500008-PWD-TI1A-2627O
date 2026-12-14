@@ -254,3 +254,15 @@ Larik `$oldInput` baseline sudah sesuai susunan modul sehingga tidak diubah: ber
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada
+
+## F.5 Penanganan Kesalahan Validasi
+- Pemeriksaan kesalahan: `count($errors) > 0`
+- Session pesan kesalahan: `$_SESSION["form_errors"]`
+- Session nilai masukan: `$_SESSION["old_input"]`
+- Penghapusan pesan keberhasilan sebelumnya: `unset($_SESSION["status_validasi"])`
+- Proses penyimpanan hanya dilanjutkan jika tidak terdapat kesalahan.
+**Hasil pemeriksaan aktual:**
+Percabangan setelah `$oldInput` disusun menjadi satu struktur `if (count($errors) > 0) { ... } elseif ($aksiForm === "update") { // Proses UPDATE dikembangkan pada bagian G. } else { // Proses CREATE tetap dipertahankan. ... }`. Cabang `if` menyimpan `$errors` ke `$_SESSION["form_errors"]`, `$oldInput` ke `$_SESSION["old_input"]`, dan menghapus `status_validasi`. Seluruh kode INSERT baseline (prepare, bind `"ssisssss"`, execute, close, dan penanganan prepare gagal) dipindahkan utuh ke cabang `else`, tidak ada yang dihapus. `php -l` tanpa galat. Uji `curl`: (1) POST `aksi=update&id=9` dengan data valid menghasilkan 302 ke `index.php#contact`, tanpa pesan kesalahan/keberhasilan, record id 9 dan jumlah record (9) tidak berubah karena cabang UPDATE masih kosong; (2) POST `aksi=tambah` dengan data tidak valid tetap masuk cabang kesalahan dan kotak kesalahan tampil setelah redirect.
+**Status:** Selesai
+**Catatan kendala:**
+Tidak ada

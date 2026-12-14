@@ -148,7 +148,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		$_SESSION["form_errors"] = $errors;
 		$_SESSION["old_input"] = $oldInput;
 		unset($_SESSION["status_validasi"]);
+	} elseif ($aksiForm === "update") {
+		// Proses UPDATE dikembangkan pada bagian G.
 	} else {
+		// Proses CREATE tetap dipertahankan.
 		// Menggabungkan pilihan minat menjadi satu teks.
 		$minat = implode(", ", $minatValid);
 
@@ -197,7 +200,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 			unset($_SESSION["status_validasi"]);
 		}
 	}
-
 	// Mengarahkan kembali browser ke halaman GET.
 	header("Location: index.php#contact");
 	exit;
