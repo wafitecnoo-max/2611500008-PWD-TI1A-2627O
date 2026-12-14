@@ -408,3 +408,15 @@ Tidak ada
 **Status pemeriksaan:** Sesuai
 **Catatan kendala:**
 Tidak ada
+
+## I.2 Pengambilan Nilai Masukan dari Session
+**Hasil pemeriksaan kode:**
+- Pengambilan `$oldInput`: Sesuai
+- Deklarasi `$hasOldInput`: Sesuai
+- Penghapusan `$_SESSION["old_input"]`: Sesuai
+- Urutan penempatan kode: Sesuai
+**Catatan hasil pemeriksaan:**
+Baris `$hasOldInput = isset($_SESSION["old_input"]);` ditambahkan tepat setelah `$oldInput = $_SESSION["old_input"] ?? [];` dan sebelum blok `unset()`, sehingga nilainya `true` hanya bila session `old_input` benar-benar ada pada permintaan GET setelah redirect. `unset($_SESSION["old_input"]);` baseline tetap ada setelahnya sehingga nilai masukan hanya dipakai satu kali. Ketiganya berada sebelum penentuan sumber nilai formulir (`$nilaiForm`). Dengan ini pemeriksaan `hasOldInput` yang ditandai "Belum sesuai" pada H.5 kini sesuai. `php -l` tanpa galat.
+**Status pemeriksaan:** Sesuai
+**Catatan kendala:**
+Tidak ada
