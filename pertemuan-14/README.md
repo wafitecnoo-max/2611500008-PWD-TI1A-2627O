@@ -431,3 +431,24 @@ Tidak ada
 **Status pemeriksaan:** Sesuai
 **Catatan kendala:**
 Tidak ada
+
+## I.4 Pengujian Pemertahanan Nilai Formulir
+**Data record yang diuji:**
+- ID record: 9
+- Nama: juli
+**Hasil pengujian:**
+| Elemen formulir | Hasil tampilan |
+| -------------------- | --------------------- |
+| Nama | Sesuai |
+| Email | Sesuai |
+| Semester | Sesuai |
+| Tanggal | Sesuai |
+| Radio jenis pesan | Sesuai |
+| Checkbox minat | Sesuai |
+| Select program studi | Sesuai |
+| Pesan | Sesuai |
+**Catatan hasil pengujian:**
+Pengujian lewat `curl` dengan cookie session terhadap `index.php?id=9`. (1) Formulir edit awal menampilkan data record: nama "juli", email juli@gmail.com, semester 1, tanggal 2026-12-14, radio Pertanyaan, checkbox HTML, select Teknik Informatika, pesan "halo saya juli", hidden `aksi=update` dan `id=9`, tombol Simpan Perubahan dan tautan Batal. (2) Dikirim perubahan dengan semester 0 beserta nilai lain yang sengaja berbeda dari record: nama "Juli Uji Prefill", email juli.uji@contoh.com, tanggal 2026-12-15, radio Saran, checkbox HTML dan CSS, prodi SI, pesan "pesan uji pemertahanan nilai" → HTTP 302 ke `index.php?id=9#contact`. (3) Formulir edit setelah redirect menampilkan kotak merah "Semester harus berupa angka 1 sampai 14." dan kedelapan elemen berisi nilai yang dikirim sebelum validasi gagal (nama "Juli Uji Prefill", semester 0, radio Saran, checkbox HTML+CSS, select Sistem Informasi, dst.), bukan data basis data; hidden `aksi=update` dan `id=9` serta tombol Simpan Perubahan tetap tersedia sehingga pengguna dapat langsung memperbaiki. (4) Pemuatan ulang `?id=9` berikutnya kembali menampilkan data record dari basis data (session `old_input` sudah dihapus) dan record id 9 di basis data tidak berubah.
+**Status pengujian:** Berhasil
+**Catatan kendala:**
+Tidak ada
