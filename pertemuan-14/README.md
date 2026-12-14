@@ -139,3 +139,20 @@ pada tahap berikutnya.
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada
+
+## D.4 Pemisahan Tombol Formulir Tambah dan Edit
+**Hasil pemeriksaan formulir tambah:**
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+**Hasil pemeriksaan formulir edit:**
+- Tombol Simpan Perubahan: Ditampilkan
+- Tautan Batal: Ditampilkan
+- Tujuan tautan Batal: Sesuai
+**Hasil pemeriksaan record tidak ditemukan:**
+- Tombol pengiriman formulir: tidal ditampilkan
+**Catatan hasil pengujian:**
+hasil berjalan lancar. fitur berjalan dgn baik
+**Status:** Selesai
+**Catatan kendala:**
+tidak ada
+
