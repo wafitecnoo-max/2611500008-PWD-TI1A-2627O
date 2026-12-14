@@ -396,3 +396,15 @@ Blok pengambilan session baseline (`$errors`, `$statusValidasi`, `$oldInput`) di
 **Status:** Selesai
 **Catatan kendala:**
 Tidak ada
+
+## I.1 Penyimpanan Nilai Masukan ke Session
+**Hasil pemeriksaan kode:**
+- Validasi gagal: Tersedia
+- Record tidak ditemukan: Tersedia
+- Kueri UPDATE gagal disiapkan: Tersedia
+- Eksekusi UPDATE gagal: Tersedia
+**Catatan hasil pemeriksaan:**
+`$_SESSION["old_input"] = $oldInput;` tersedia pada keempat kondisi kegagalan jalur UPDATE: cabang `if (count($errors) > 0)` (validasi gagal, F.5), cabang `if (!$recordAda)` (record tidak ditemukan/tidak dapat diperiksa, G.2), cabang `else` dari `mysqli_stmt_execute($stmtUpdate)` (eksekusi gagal, G.5), dan cabang `else` dari `if ($stmtUpdate)` (prepare gagal, G.6). Dua penyimpanan lain adalah milik jalur CREATE baseline (eksekusi dan prepare INSERT gagal), dan `$_SESSION["old_input"] = [];` pada primary key tidak valid (E.3) sengaja mengosongkan nilai masukan. Tidak ada penyimpanan `$oldInput` di luar kondisi kegagalan; pada UPDATE berhasil `old_input` justru dihapus. Uji G.6/H.2 memperlihatkan nilai masukan (nama "Tidak Ada") terisi kembali setelah record tidak ditemukan.
+**Status pemeriksaan:** Sesuai
+**Catatan kendala:**
+Tidak ada
