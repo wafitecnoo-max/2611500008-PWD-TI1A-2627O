@@ -164,3 +164,17 @@ tidak ada
 **Hasil pemeriksaan aktual:**
 pemeriksaan tersedia
 **Status:** Selesai
+
+
+## E.2 Pemeriksaan Aksi Formulir
+- Berkas: `index.php`
+- Variabel aksi: `$aksiForm`
+- Nilai yang diizinkan: `tambah` dan `update`
+- Pemeriksaan menggunakan: `in_array()`
+- Penanganan aksi tidak valid: Session, redirect, dan `exit`.
+**Hasil pemeriksaan aktual:**
+sesuai
+**Status:** Selesai
+**Catatan kendala:**
+tidak ada
+
