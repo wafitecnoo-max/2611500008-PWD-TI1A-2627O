@@ -298,5 +298,15 @@ Setelah blok `if ($stmtCek) { ... }` ditambahkan percabangan `if (!$recordAda) {
 - Kueri: `$sqlUpdate`
 - Variabel statement: `$stmtUpdate`
 **Hasil pemeriksaan aktual:**
-Baris `$stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);` ditambahkan tepat setelah deklarasi `$sqlUpdate` (baris 177-178), di dalam cabang `else` dari `if (!$recordAda)`. Koneksi yang dipakai adalah `$koneksi` dari `koneksi.php` dan kueri yang disiapkan adalah `$sqlUpdate`; hasilnya disimpan pada `$stmtUpdate` untuk pengikatan parameter dan eksekusi pada tahap berikutnya. `php -l` tanpa galat.
+Baris `$stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);` ditambahkan tepat setelah deklarasi `$sqlUpdate` (baris 176-177), di dalam cabang `else` dari `if (!$recordAda)`. Koneksi yang dipakai adalah `$koneksi` dari `koneksi.php` dan kueri yang disiapkan adalah `$sqlUpdate`; hasilnya disimpan pada `$stmtUpdate` untuk pengikatan parameter dan eksekusi pada tahap berikutnya. `php -l` tanpa galat.
+**Status:** Selesai
+
+## G.4 Pengikatan Parameter UPDATE
+- Fungsi: `mysqli_stmt_bind_param()`
+- Statement: `$stmtUpdate`
+- String tipe: `ssisssssi`
+- Jumlah parameter: 9
+- Primary key: `$idUpdate`
+**Hasil pemeriksaan aktual:**
+Setelah `$stmtUpdate = mysqli_prepare(...)` ditambahkan kondisi `if ($stmtUpdate) { mysqli_stmt_bind_param(...); }` (baris 178-192). Urutan variabel yang diikat sama dengan urutan placeholder `$sqlUpdate`: `$nama`, `$email`, `$semesterValid`, `$tanggal`, `$jenisPesan`, `$minat`, `$prodi`, `$pesan`, lalu `$idUpdate` untuk `WHERE id = ?`. String tipe `"ssisssssi"` berjumlah 9 karakter sesuai 9 placeholder: `i` ketiga untuk `semester` (integer hasil `FILTER_VALIDATE_INT`) dan `i` terakhir untuk primary key, lainnya `s`. `php -l` tanpa galat. Statement belum dieksekusi pada tahap ini.
 **Status:** Selesai
