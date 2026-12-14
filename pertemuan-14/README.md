@@ -189,3 +189,17 @@ tidak ada
 **Hasil pemeriksaan aktual:**
 berjalan dengan baik
 **Status:** Selesai
+
+## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid
+**Hasil pemeriksaan kode:**
+- Aksi formulir tidak valid: Ditangani
+- Primary key tidak valid: Ditangani
+- Pesan kesalahan disimpan melalui session: Ya
+- Redirect dilakukan: Ya
+- Pemrosesan dihentikan menggunakan `exit`: ya
+- Urutan pemeriksaan: sesuai
+**Catatan hasil pemeriksaan:**
+pemeriksaan seusi instruksi modul
+**Status:** Selesai
+**Catatan kendala:**
+tidak ada
