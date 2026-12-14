@@ -66,65 +66,47 @@ mysqli_free_result($hasilEdit);
 mysqli_stmt_close($stmtEdit);
 }}
 
-// P12: Mengambil dan memvalidasi data formulir.
+// P12/P14: Memproses formulir tambah dan edit.
 $errors = [];
-if ($_SERVER["REQUEST_METHOD"] === "POST") { 
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
 	// P14
-$aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
-$idUpdate = null;
-// P14: Memastikan aksi formulir sesuai dengan operasi yang diizinkan.
-if (!in_array($aksiForm, ["tambah", "update"], true)) {
-$_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
-$_SESSION["blokir_form"] = true;
-header("Location: index.php#contact");
-exit;
-}
-// P14: Memvalidasi primary key sebelum proses UPDATE.
-if ($aksiForm === "update") {
-$idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
-$idUpdate = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
-if ($idUpdate === false) {
-$_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."];
-$_SESSION["old_input"] = [];
-$_SESSION["blokir_form"] = true;
-header("Location: index.php#contact");
-exit;
-}
-}
-}
-	// Mengambil data teks dari formulir.
-	$nama = is_string($_POST["nama"] ?? null)
-		? trim($_POST["nama"])
-		: "";
+	$aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
+	$idUpdate = null;
 
-	$email = is_string($_POST["email"] ?? null)
-		? trim($_POST["email"])
-		: "";
+	// P14: Memastikan aksi formulir sesuai dengan operasi yang diizinkan.
+	if (!in_array($aksiForm, ["tambah", "update"], true)) {
+		$_SESSION["form_errors"] = ["Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."];
+		$_SESSION["blokir_form"] = true;
+		header("Location: index.php#contact");
+		exit;
+	}
 
-	$semesterForm = is_string($_POST["semester"] ?? null)
-		? trim($_POST["semester"])
-		: "";
+	// P14: Memvalidasi primary key sebelum proses UPDATE.
+	if ($aksiForm === "update") {
+		$idInput = is_string($_POST["id"] ?? null) ? trim($_POST["id"]) : "";
+		$idUpdate = filter_var($idInput, FILTER_VALIDATE_INT, ["options" => ["min_range" => 1]]);
 
-	$tanggal = is_string($_POST["tanggal"] ?? null)
-		? trim($_POST["tanggal"])
-		: "";
+		if ($idUpdate === false) {
+			$_SESSION["form_errors"] = ["ID data tidak valid. Perubahan tidak dapat disimpan."];
+			$_SESSION["old_input"] = [];
+			$_SESSION["blokir_form"] = true;
+			header("Location: index.php#contact");
+			exit;
+		}
+	}
 
-	$jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
-		? trim($_POST["jenis_pesan"])
-		: "";
-
-	$prodi = is_string($_POST["prodi"] ?? null)
-		? trim($_POST["prodi"])
-		: "";
-
-	$pesan = is_string($_POST["pesan"] ?? null)
-		? trim($_POST["pesan"])
-		: "";
+	// Mengambil data teks dari formulir tambah maupun edit
+	$nama = is_string($_POST["nama"] ?? null) ? trim($_POST["nama"]) : "";
+	$email = is_string($_POST["email"] ?? null) ? trim($_POST["email"]) : "";
+	$semesterForm = is_string($_POST["semester"] ?? null) ? trim($_POST["semester"]) : "";
+	$tanggal = is_string($_POST["tanggal"] ?? null) ? trim($_POST["tanggal"]) : "";
+	$jenisPesan = is_string($_POST["jenis_pesan"] ?? null) ? trim($_POST["jenis_pesan"]) : "";
+	$prodi = is_string($_POST["prodi"] ?? null) ? trim($_POST["prodi"]) : "";
+	$pesan = is_string($_POST["pesan"] ?? null) ? trim($_POST["pesan"]) : "";
 
 	// Mengambil data checkbox.
 	$minatInput = $_POST["minat"] ?? [];
 	$minatValid = [];
-
 	if (is_array($minatInput)) {
 		foreach ($minatInput as $pilihan) {
 			if (is_string($pilihan) && in_array($pilihan, ["HTML", "CSS"], true)) {
@@ -132,6 +114,7 @@ exit;
 			}
 		}
 	}
+	$minatValid = array_values(array_unique($minatValid));
 
 	// Validasi nama.
 	if (strlen($nama) < 3 || strlen($nama) > 50) {
@@ -258,7 +241,6 @@ exit;
 	header("Location: index.php#contact");
 	exit;
 }
-
 // P12: Mengambil pesan sementara dari session setelah redirect.
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";

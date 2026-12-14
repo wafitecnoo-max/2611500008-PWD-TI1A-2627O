@@ -203,3 +203,17 @@ pemeriksaan seusi instruksi modul
 **Status:** Selesai
 **Catatan kendala:**
 tidak ada
+
+## F.1 Pengambilan Data Masukan Formulir
+- Berkas: `index.php`
+- Sumber data: `$_POST`
+- Data teks: nama, email, semester, tanggal, jenis pesan, program studi, dan pesan.
+- Data checkbox: `minat`
+- Pemeriksaan tipe data: `is_string()` dan `is_array()`
+- Pembatasan pilihan checkbox: `HTML` dan `CSS`
+- Penghapusan pilihan ganda: `array_unique()`
+**Hasil pemeriksaan aktual:**
+Pengambilan 7 data teks (baris 99-105) disesuaikan menjadi satu baris per variabel dengan pola `is_string($_POST["..."] ?? null) ? trim(...) : ""`, diletakkan setelah pemeriksaan aksi formulir dan validasi primary key (bagian E) dan sebelum validasi data. Data checkbox `minat` diambil ke `$minatInput`, diperiksa dengan `is_array()`, disaring dengan `in_array($pilihan, ["HTML", "CSS"], true)`, lalu ditambahkan baris `$minatValid = array_values(array_unique($minatValid));` setelah `foreach`. Komentar awal blok diganti menjadi `// P12/P14: Memproses formulir tambah dan edit.` sesuai struktur E.4. `php -l` tanpa galat; halaman P14 dibuka kembali (HTTP 200, tanpa warning) dan menampilkan 9 data kontak.
+**Status:** Selesai
+**Catatan kendala:**
+Sebelum tahap ini `index.php` P14 tidak dapat dijalankan: `php -l` dan peramban menampilkan `Parse error: Unmatched '}' on line 260`. Penyebabnya satu kurung kurawal `}` berlebih (baris 94, sisa penambahan kode E.3) yang menutup blok `if ($_SERVER["REQUEST_METHOD"] === "POST")` terlalu dini. Kurung tersebut dihapus dan indentasi blok POST dirapikan tanpa mengubah logika E.2-E.3.
