@@ -523,3 +523,18 @@ Pengujian lewat peramban (panel peramban Claude di aplikasi desktop, JavaScript 
 **Status:** Berhasil
 **Catatan kendala:**
 Tidak ada
+
+## K. Penugasan Pertemuan 14 (Hasil Akhir)
+**Penerapan pada `index.php` P14:**
+1. Penerimaan data perubahan melalui POST dengan pemeriksaan aksi formulir (`tambah`/`update`) dan validasi primary key (`FILTER_VALIDATE_INT`, minimum 1): bagian E.
+2. Validasi dan normalisasi data masukan di sisi peladen sebelum penyimpanan (`trim()`, pembatasan dan `array_unique()` checkbox, 8 aturan validasi): bagian F.
+3. Penyimpanan perubahan dengan `UPDATE tbl_kontak_2611500008 SET ... WHERE id = ?` memakai MySQLi Prepared Statement (prepare, bind `"ssisssssi"`, execute, close): bagian G.
+4. Pemeriksaan keberadaan record (`SELECT id ... WHERE id = ?`) sebelum UPDATE: G.1-G.2.
+5. Pola PRG dan flash message berbasis session; redirect ke `index.php?id={id}#contact` bila UPDATE gagal dan `index.php#contact` bila berhasil: bagian H.
+6. Pemertahanan dan penampilan kembali nilai masukan (`$oldInput`, `$hasOldInput`, `$nilaiForm`, `$minatForm`) ketika validasi/UPDATE gagal: bagian I.
+7. Pemisahan aksi formulir tambah dan edit, pemblokiran formulir (`$blokirForm`) untuk aksi/primary key tidak valid, serta CREATE dan READ tetap berfungsi: bagian J.
+8. Verifikasi hasil UPDATE melalui READ: J.4.
+**Uji CREATE setelah P14:** dari formulir tambah dikirim data "Uji CREATE P14", uji.create.p14@contoh.com, semester 3, 2026-12-14, saran, HTML+CSS, TI → HTTP 302, pesan "Data berhasil disimpan ke database." tampil, dan record baru id 10 tersimpan serta tampil pada READ. Fitur CREATE dan READ dari P13 tetap berjalan.
+**Ekspor basis data:** `db_pwd_2611500008` diekspor ke `pertemuan-14/db_pwd_2611500008.sql` menggunakan `mysqldump` bawaan Laragon (MySQL 8.4.3) dengan opsi `--single-transaction --skip-dump-date --complete-insert --skip-extended-insert --default-character-set=utf8mb4`, format yang sama dengan ekspor P12/P13. Isi berkas: `DROP TABLE IF EXISTS` + `CREATE TABLE tbl_kontak_2611500008` (9 atribut, `PRIMARY KEY (id)`, `AUTO_INCREMENT=11`) dan 10 baris `INSERT` (id 1-10), termasuk record id 9 hasil UPDATE P14 ("Juli Hasil UPDATE P14", semester 2, HTML, CSS) dan id 10 hasil uji CREATE. Verifikasi: berkas diimpor ke basis data sementara `db_uji_ekspor_p14`, `CHECKSUM TABLE` kedua tabel sama (389801034), jumlah baris 10 = 10, tidak ada baris yang berbeda, dan index hanya `PRIMARY`; basis data sementara kemudian dihapus.
+**Pemeriksaan akhir:** `index.php`, `koneksi.php`, dan `fungsi.php` lolos `php -l`; halaman P14 tampil HTTP 200 tanpa warning/notice dan tidak ada kode uji sementara yang tertinggal. Seluruh perubahan P14 hanya pada direktori `pertemuan-14/`; `pertemuan-13/` tidak diubah. Batasan P14: operasi DELETE dan pengelolaan lebih dari satu tabel tidak dikerjakan.
+**Cara menjalankan:** Start All di Laragon (Apache dan MySQL), pastikan basis data `db_pwd_2611500008` tersedia (bila belum, impor `pertemuan-14/db_pwd_2611500008.sql` lewat phpMyAdmin), lalu buka `http://localhost/PWD/2627o/ti1a/2611500008-PWD-TI1A-2627O/pertemuan-14/`. Pilih tautan Edit pada salah satu data kontak, ubah isian, dan tekan Simpan Perubahan; perubahan tersimpan ke `tbl_kontak_2611500008` dan langsung tampil pada "Data Kontak dari Basis Data". Formulir tambah (Kirim) tetap menyimpan data baru.
