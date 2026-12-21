@@ -94,3 +94,10 @@ Pemeriksaan dilakukan lewat MySQL CLI Laragon (MySQL 8.4.3) sebagai pengganti ph
 - Perubahan kode: Belum dilakukan pada tahap ini.
 - Status: Alur operasi DELETE telah dipahami.
 **Catatan:** Pada `pertemuan-15/index.php` blok `if ($_SERVER["REQUEST_METHOD"] === "POST")` warisan P14 sudah memuat pemeriksaan aksi formulir (`in_array($aksiForm, ["tambah", "update"], true)`), validasi primary key UPDATE (`$idUpdate`), serta redirect PRG ke `index.php#contact`; mekanisme flash message (`$_SESSION["form_errors"]`, `$_SESSION["status_validasi"]`) juga sudah tersedia. Pemrosesan DELETE akan disisipkan ke blok POST tersebut pada bagian D sampai G tanpa mengubah pemrosesan CREATE dan UPDATE.
+
+### D.1 Menambahkan Aksi DELETE
+- Berkas: `index.php`
+- Lokasi: Pemeriksaan daftar aksi formulir POST.
+- Aksi yang diizinkan: `tambah`, `update`, dan `hapus`.
+- Status: Selesai.
+**Catatan:** Baris `if (!in_array($aksiForm, ["tambah", "update"], true))` di dalam blok POST diganti menjadi `in_array($aksiForm, ["tambah", "update", "hapus"], true)` dengan komentar `// P15` di atasnya; isi blok penolakan aksi tidak valid (pesan "Aksi formulir tidak valid...", `blokir_form`, redirect) tidak diubah. `php -l` tanpa galat dan `git diff` hanya memuat dua baris tersebut. Operasi DELETE belum dijalankan pada tahap ini karena validasi dan kueri DELETE baru ditambahkan pada D.2 dan E.
