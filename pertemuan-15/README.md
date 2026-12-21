@@ -101,3 +101,11 @@ Pemeriksaan dilakukan lewat MySQL CLI Laragon (MySQL 8.4.3) sebagai pengganti ph
 - Aksi yang diizinkan: `tambah`, `update`, dan `hapus`.
 - Status: Selesai.
 **Catatan:** Baris `if (!in_array($aksiForm, ["tambah", "update"], true))` di dalam blok POST diganti menjadi `in_array($aksiForm, ["tambah", "update", "hapus"], true)` dengan komentar `// P15` di atasnya; isi blok penolakan aksi tidak valid (pesan "Aksi formulir tidak valid...", `blokir_form`, redirect) tidak diubah. `php -l` tanpa galat dan `git diff` hanya memuat dua baris tersebut. Operasi DELETE belum dijalankan pada tahap ini karena validasi dan kueri DELETE baru ditambahkan pada D.2 dan E.
+
+### D.2 Validasi Primary Key DELETE
+- Berkas: `index.php`
+- Variabel: `$idInput` dan `$idHapus`.
+- Validasi: `FILTER_VALIDATE_INT` dengan minimum `1`.
+- Status: Kode validasi telah ditambahkan.
+- Pengujian fungsional: Dilakukan pada tahap G.
+**Catatan:** Blok `if ($aksiForm === "hapus")` disisipkan tepat setelah blok penolakan aksi tidak valid dan sebelum komentar `// P14: Memvalidasi primary key sebelum proses UPDATE.`; blok validasi UPDATE (`$idUpdate`) tidak diubah. Nilai `$_POST["id"]` dipastikan berupa teks, di-`trim()`, lalu divalidasi `FILTER_VALIDATE_INT` dengan `min_range` 1; bila tidak valid pesan "ID data tidak valid. Penghapusan tidak dapat dilakukan." disimpan ke `$_SESSION["form_errors"]`, bila valid dilanjutkan ke cabang `else` yang masih berupa komentar untuk bagian E; keduanya diakhiri `header("Location: index.php#contact")` dan `exit`. `php -l` tanpa galat (16 baris bertambah). Pemeriksaan awal lewat `curl` tanpa formulir: POST `aksi=hapus&id=abc` dan `aksi=hapus&id=0` → HTTP 302 ke `index.php#contact`, halaman berikutnya menampilkan pesan "ID data tidak valid. Penghapusan tidak dapat dilakukan." dan formulir tambah tetap tampil; POST `aksi=hapus&id=11` → HTTP 302 tanpa pesan apa pun, record 11 tetap ada dan jumlah record tetap 11 karena kueri DELETE belum ditambahkan. Pengujian fungsional melalui formulir Delete dilakukan pada tahap G.
