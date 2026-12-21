@@ -109,3 +109,15 @@ Pemeriksaan dilakukan lewat MySQL CLI Laragon (MySQL 8.4.3) sebagai pengganti ph
 - Status: Kode validasi telah ditambahkan.
 - Pengujian fungsional: Dilakukan pada tahap G.
 **Catatan:** Blok `if ($aksiForm === "hapus")` disisipkan tepat setelah blok penolakan aksi tidak valid dan sebelum komentar `// P14: Memvalidasi primary key sebelum proses UPDATE.`; blok validasi UPDATE (`$idUpdate`) tidak diubah. Nilai `$_POST["id"]` dipastikan berupa teks, di-`trim()`, lalu divalidasi `FILTER_VALIDATE_INT` dengan `min_range` 1; bila tidak valid pesan "ID data tidak valid. Penghapusan tidak dapat dilakukan." disimpan ke `$_SESSION["form_errors"]`, bila valid dilanjutkan ke cabang `else` yang masih berupa komentar untuk bagian E; keduanya diakhiri `header("Location: index.php#contact")` dan `exit`. `php -l` tanpa galat (16 baris bertambah). Pemeriksaan awal lewat `curl` tanpa formulir: POST `aksi=hapus&id=abc` dan `aksi=hapus&id=0` → HTTP 302 ke `index.php#contact`, halaman berikutnya menampilkan pesan "ID data tidak valid. Penghapusan tidak dapat dilakukan." dan formulir tambah tetap tampil; POST `aksi=hapus&id=11` → HTTP 302 tanpa pesan apa pun, record 11 tetap ada dan jumlah record tetap 11 karena kueri DELETE belum ditambahkan. Pengujian fungsional melalui formulir Delete dilakukan pada tahap G.
+
+### E. Menjalankan Operasi DELETE
+- Berkas: `index.php`
+- Kueri: `DELETE FROM tbl_kontak_2611500008 WHERE id = ?`.
+- Pemrosesan: MySQLi Prepared Statement.
+- Parameter: `$idHapus` dengan tipe integer.
+- Pemeriksaan hasil: `mysqli_stmt_affected_rows()`.
+- Penanganan hasil: Pesan keberhasilan atau kesalahan melalui session.
+- Penutupan statement: `mysqli_stmt_close()`.
+- Pengujian fungsional: Dilakukan pada tahap G.
+- Status: Kode DELETE telah ditambahkan.
+**Catatan pemeriksaan kode (E.2):** Komentar `// Proses DELETE ditambahkan pada bagian E.` pada cabang `else` validasi D.2 diganti dengan blok DELETE (24 baris). Hasil pemeriksaan tujuh butir E.2: (1) kueri `DELETE FROM tbl_kontak_2611500008 WHERE id = ?` dengan placeholder `?`; (2) disiapkan lewat `mysqli_prepare($koneksi, $sqlDelete)`, bila gagal pesan "Kueri DELETE gagal disiapkan."; (3) `mysqli_stmt_bind_param($stmtDelete, "i", $idHapus)`; (4) `mysqli_stmt_execute()`, bila gagal pesan "Penghapusan data gagal dijalankan."; (5) `mysqli_stmt_affected_rows($stmtDelete) === 1` → "Data berhasil dihapus." ke `$_SESSION["status_validasi"]`, selain itu "Data tidak ditemukan atau tidak ada data yang dihapus." ke `$_SESSION["form_errors"]`; (6) setiap cabang meng-`unset` kunci session lawannya dan `old_input`; (7) `mysqli_stmt_close($stmtDelete)`. `php -l` tanpa galat. Pemeriksaan awal lewat `curl` tanpa formulir dan tanpa mengubah data: POST `aksi=hapus&id=999` (id tidak ada) → HTTP 302, pesan "Data tidak ditemukan atau tidak ada data yang dihapus." tampil, jumlah record tetap 11; POST `aksi=hapus&id=abc` → pesan "ID data tidak valid. Penghapusan tidak dapat dilakukan.". Penghapusan nyata melalui formulir Delete dilakukan pada tahap G.
