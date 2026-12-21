@@ -84,3 +84,13 @@ Seluruh berkas `pertemuan-14/` kecuali `README.md` dan `db_pwd_2611500008.sql` d
 Pemeriksaan dilakukan lewat MySQL CLI Laragon (MySQL 8.4.3) sebagai pengganti phpMyAdmin. `SHOW DATABASES LIKE 'db_pwd_2611500008'` menemukan basis data dan `SHOW TABLES` menampilkan satu tabel `tbl_kontak_2611500008` (InnoDB, utf8mb4_0900_ai_ci). `DESCRIBE` menunjukkan atribut `id` INT NOT NULL PRIMARY KEY AUTO_INCREMENT serta atribut `nama` VARCHAR(50), `email` VARCHAR(255), `semester` TINYINT, `tanggal` DATE, `jenis_pesan` VARCHAR(20), `minat` VARCHAR(50), `prodi` VARCHAR(2), dan `pesan` VARCHAR(300), sama dengan struktur P14. Nilai `AUTO_INCREMENT` tabel saat ini 12; terdapat 11 record (id 1-11), termasuk record id 11 hasil uji CREATE/UPDATE pada B.1 yang disiapkan sebagai data uji DELETE pada bagian G. `koneksi.php` tetap memakai basis data `db_pwd_2611500008` tanpa perubahan, dan tidak ada tabel atau kolom baru yang ditambahkan. Berkas `db_pwd_2611500008.sql` P14 tidak diimpor ulang karena basis data sudah tersedia.
 **Status pemeriksaan:** Berhasil
 **Catatan kendala:** Tidak ada
+
+### Tahap C – Memahami Konsep dan Alur Operasi DELETE
+- Operasi: DELETE berdasarkan primary key (`id`).
+- Metode pengiriman: POST setelah konfirmasi pengguna.
+- Pemrosesan: Validasi primary key dan MySQLi Prepared Statement.
+- Penanganan hasil: PRG dan flash message berbasis session.
+- Tujuan penghapusan: Satu record pada tabel `tbl_kontak_2611500008`.
+- Perubahan kode: Belum dilakukan pada tahap ini.
+- Status: Alur operasi DELETE telah dipahami.
+**Catatan:** Pada `pertemuan-15/index.php` blok `if ($_SERVER["REQUEST_METHOD"] === "POST")` warisan P14 sudah memuat pemeriksaan aksi formulir (`in_array($aksiForm, ["tambah", "update"], true)`), validasi primary key UPDATE (`$idUpdate`), serta redirect PRG ke `index.php#contact`; mekanisme flash message (`$_SESSION["form_errors"]`, `$_SESSION["status_validasi"]`) juga sudah tersedia. Pemrosesan DELETE akan disisipkan ke blok POST tersebut pada bagian D sampai G tanpa mengubah pemrosesan CREATE dan UPDATE.
