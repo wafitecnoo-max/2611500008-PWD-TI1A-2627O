@@ -65,3 +65,22 @@ Direktori `pertemuan-14/` berisi `index.php`, `fungsi.php`, `koneksi.php`, `scri
 Seluruh berkas `pertemuan-14/` kecuali `README.md` dan `db_pwd_2611500008.sql` disalin ke `pertemuan-15/` (`img/foto-profil.jpg`, `fungsi.php`, `index.php`, `koneksi.php`, `script.js`, `style.css`); `diff -rq` kedua direktori hanya melaporkan perbedaan `README.md` dan berkas `.sql` yang memang tidak disalin, sehingga kode baseline identik dengan P14. Ketiga berkas PHP lolos `php -l`. Apache dan MySQL Laragon berjalan (masing-masing dua proses `httpd.exe` dan `mysqld.exe`). Halaman utama P15 tampil HTTP 200 tanpa warning/notice: judul "Profil Mahasiswa", navigasi Beranda/Tentang/Kontak, section Selamat Datang dengan foto profil, Tentang Saya, dan Kontak; `style.css`, `script.js`, dan `img/foto-profil.jpg` masing-masing HTTP 200. Daftar "Data Kontak dari Basis Data" menampilkan 11 record (id 1-11, termasuk record 11 hasil uji B.1). Operasi DELETE belum ada pada tahap ini.
 **Status pemeriksaan:** Berhasil
 **Catatan kendala:** Tidak ada
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+- Nama basis data: `db_pwd_2611500008`
+- Nama tabel: `tbl_kontak_2611500008`
+- Atribut primary key: `id`
+- Tipe data `id`: `INT`
+- `AUTO_INCREMENT`: Ya
+- Jumlah record saat pemeriksaan: 11
+- Record yang tersedia untuk pengujian: id 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
+**Hasil pemeriksaan:**
+- Basis data tersedia: Ya
+- Tabel kontak tersedia: Ya
+- Struktur atribut sesuai: Ya
+- Primary key dan `AUTO_INCREMENT` sesuai: Ya
+- Record kontak tersedia: Ya
+**Catatan hasil pemeriksaan:**
+Pemeriksaan dilakukan lewat MySQL CLI Laragon (MySQL 8.4.3) sebagai pengganti phpMyAdmin. `SHOW DATABASES LIKE 'db_pwd_2611500008'` menemukan basis data dan `SHOW TABLES` menampilkan satu tabel `tbl_kontak_2611500008` (InnoDB, utf8mb4_0900_ai_ci). `DESCRIBE` menunjukkan atribut `id` INT NOT NULL PRIMARY KEY AUTO_INCREMENT serta atribut `nama` VARCHAR(50), `email` VARCHAR(255), `semester` TINYINT, `tanggal` DATE, `jenis_pesan` VARCHAR(20), `minat` VARCHAR(50), `prodi` VARCHAR(2), dan `pesan` VARCHAR(300), sama dengan struktur P14. Nilai `AUTO_INCREMENT` tabel saat ini 12; terdapat 11 record (id 1-11), termasuk record id 11 hasil uji CREATE/UPDATE pada B.1 yang disiapkan sebagai data uji DELETE pada bagian G. `koneksi.php` tetap memakai basis data `db_pwd_2611500008` tanpa perubahan, dan tidak ada tabel atau kolom baru yang ditambahkan. Berkas `db_pwd_2611500008.sql` P14 tidak diimpor ulang karena basis data sudah tersedia.
+**Status pemeriksaan:** Berhasil
+**Catatan kendala:** Tidak ada
