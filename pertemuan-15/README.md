@@ -39,3 +39,29 @@ CRUD.
 Direktori `pertemuan-14/` berisi `index.php`, `fungsi.php`, `koneksi.php`, `script.js`, `style.css`, `README.md`, `db_pwd_2611500008.sql`, dan `img/foto-profil.jpg`. Laragon aktif (proses `httpd.exe` dan `mysqld.exe` berjalan); ketiga berkas PHP lolos `php -l`. Halaman `http://localhost/PWD/2627o/ti1a/2611500008-PWD-TI1A-2627O/pertemuan-14/` tampil HTTP 200 tanpa warning/notice: profil, navigasi, formulir Kontak, dan daftar "Data Kontak dari Basis Data" dengan 10 record (id 1-10) tampil melalui READ. Uji CREATE: dari formulir tambah dikirim "Uji CREATE P15", uji.create.p15@contoh.com, semester 3, 2026-12-21, saran, HTML+CSS, TI → HTTP 302 ke `index.php#contact`, pesan "Data berhasil disimpan ke database." tampil, record baru id 11 tampil pada READ (jumlah menjadi 11). Uji UPDATE: tautan Edit `index.php?id=11#contact` menampilkan formulir edit terisi data record 11 (aksi `update`, id 11, tombol Simpan Perubahan, pesan "Data berhasil ditemukan."); nama diubah menjadi "Uji UPDATE P15", semester menjadi 4, dan pesan diperbarui → HTTP 302, pesan "Perubahan data berhasil disimpan." tampil, READ dan `SELECT ... WHERE id = 11` di MySQL menunjukkan nilai baru; jumlah record tetap 11. Operasi DELETE tidak diuji karena belum ada pada P14.
 **Status pemeriksaan:** Berhasil
 **Catatan kendala:** Tidak ada
+
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+**Lokasi direktori proyek:**
+`D:\laragon\www\PWD\2627o\ti1a\2611500008-PWD-TI1A-2627O\pertemuan-15\`
+**Hasil pemeriksaan struktur direktori:**
+- `index.php`: Tersedia
+- `fungsi.php`: Tersedia
+- `koneksi.php`: Tersedia
+- `script.js`: Tersedia
+- `style.css`: Tersedia
+- `README.md`: Tersedia
+- `db_pwd_2611500008.sql`: Tersedia di `pertemuan-14/` (ekspor P14); tidak disalin ke `pertemuan-15/` sesuai instruksi B.2, ekspor P15 dibuat pada bagian I.
+- Direktori `img/` dan berkas `foto-profil.jpg`: Tersedia
+**Hasil pemeriksaan layanan:**
+- Apache: Berjalan
+- MySQL: Berjalan
+**Alamat aplikasi P15:**
+`http://localhost/PWD/2627o/ti1a/2611500008-PWD-TI1A-2627O/pertemuan-15/`
+**Hasil pengujian aplikasi:**
+- Halaman utama: Dapat diakses
+- Tampilan profil dan navigasi: Sesuai
+- Penyajian data kontak: Data berhasil ditampilkan
+**Catatan hasil pemeriksaan:**
+Seluruh berkas `pertemuan-14/` kecuali `README.md` dan `db_pwd_2611500008.sql` disalin ke `pertemuan-15/` (`img/foto-profil.jpg`, `fungsi.php`, `index.php`, `koneksi.php`, `script.js`, `style.css`); `diff -rq` kedua direktori hanya melaporkan perbedaan `README.md` dan berkas `.sql` yang memang tidak disalin, sehingga kode baseline identik dengan P14. Ketiga berkas PHP lolos `php -l`. Apache dan MySQL Laragon berjalan (masing-masing dua proses `httpd.exe` dan `mysqld.exe`). Halaman utama P15 tampil HTTP 200 tanpa warning/notice: judul "Profil Mahasiswa", navigasi Beranda/Tentang/Kontak, section Selamat Datang dengan foto profil, Tentang Saya, dan Kontak; `style.css`, `script.js`, dan `img/foto-profil.jpg` masing-masing HTTP 200. Daftar "Data Kontak dari Basis Data" menampilkan 11 record (id 1-11, termasuk record 11 hasil uji B.1). Operasi DELETE belum ada pada tahap ini.
+**Status pemeriksaan:** Berhasil
+**Catatan kendala:** Tidak ada
